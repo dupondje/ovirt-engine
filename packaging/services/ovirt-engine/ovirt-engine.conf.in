@@ -245,18 +245,18 @@ DWH_DB_DRIVER="org.postgresql.Driver"
 DWH_DB_URL="jdbc:postgresql://${DWH_DB_HOST}:${DWH_DB_PORT}/${DWH_DB_DATABASE}?sslfactory=org.postgresql.ssl.NonValidatingFactory"
 
 #
-# Cinderlib Database connection details
+# Managed Block Database connection details
 #
-SENSITIVE_KEYS="${SENSITIVE_KEYS},CINDERLIB_DB_PASSWORD"
-CINDERLIB_DB_HOST="localhost"
-CINDERLIB_DB_PORT="5432"
-CINDERLIB_DB_USER="ovirt_cinderlib"
-CINDERLIB_DB_PASSWORD=
-CINDERLIB_DB_DATABASE="ovirt_cinderlib"
-CINDERLIB_DB_SECURED="False"
-CINDERLIB_DB_SECURED_VALIDATION="False"
-CINDERLIB_DB_DRIVER=org.postgresql.Driver
-CINDERLIB_DB_URL="jdbc:postgresql://${CINDERLIB_DB_HOST}:${CINDERLIB_DB_PORT}/${CINDERLIB_DB_DATABASE}?sslfactory=org.postgresql.ssl.NonValidatingFactory"
+SENSITIVE_KEYS="${SENSITIVE_KEYS},MANAGEDBLOCK_DB_PASSWORD"
+MANAGEDBLOCK_DB_HOST="localhost"
+MANAGEDBLOCK_DB_PORT="5432"
+MANAGEDBLOCK_DB_USER="ovirt_managedblock"
+MANAGEDBLOCK_DB_PASSWORD=
+MANAGEDBLOCK_DB_DATABASE="ovirt_managedblock"
+MANAGEDBLOCK_DB_SECURED="False"
+MANAGEDBLOCK_DB_SECURED_VALIDATION="False"
+MANAGEDBLOCK_DB_DRIVER=org.postgresql.Driver
+MANAGEDBLOCK_DB_URL="jdbc:postgresql://${MANAGEDBLOCK_DB_HOST}:${MANAGEDBLOCK_DB_PORT}/${MANAGEDBLOCK_DB_DATABASE}?sslfactory=org.postgresql.ssl.NonValidatingFactory"
 
 #
 # Keycloak Database connection details
@@ -412,6 +412,14 @@ ENGINE_SSO_SERVICE_CONNECTION_RETRY_COUNT=3
 
 # The number of milliseconds after which a connection in the pool has to be validated when communicating with SSO.
 ENGINE_SSO_SERVICE_CONNECTION_VALIDATE_AFTER_INACTIVITY=100
+
+# Timeouts in milliseconds for the requests the engine sends to the SSO service. 0 means no timeout.
+ENGINE_SSO_SERVICE_CONNECT_TIMEOUT=5000
+ENGINE_SSO_SERVICE_READ_TIMEOUT=30000
+
+# How long in milliseconds a request may wait for a free connection from the pool above before its SSO call fails.
+# A request waiting here holds a worker thread, so keep it short. 0 means wait forever.
+ENGINE_SSO_SERVICE_CONNECTION_REQUEST_TIMEOUT=250
 
 # level of protocol supported by the external OIDC server.
 EXTERNAL_OIDC_SSL_PROTOCOL=TLS

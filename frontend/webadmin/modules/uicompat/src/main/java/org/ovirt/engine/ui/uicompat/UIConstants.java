@@ -805,6 +805,8 @@ public interface UIConstants extends Constants {
 
     String noNewDevicesWereFoundMsg();
 
+    String storageIscsiPopupDisconnectNoHostMsg();
+
     String noStorageDomainAvailableMsg();
 
     String noExternalImageProviderHasBeenConfiguredMsg();
@@ -908,6 +910,8 @@ public interface UIConstants extends Constants {
     String invalidEmailAddressInvalidReason();
 
     String addressIsNotValidHostNameOrIpAddressInvalidReason();
+
+    String hostAddressWithOptionalPortInvalidReason();
 
     String portHostnameOrIpPort();
 

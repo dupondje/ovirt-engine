@@ -381,6 +381,7 @@ public enum ActionType {
     SyncDirectLuns(1043, ActionGroup.CONFIGURE_VM_STORAGE, false, QuotaDependency.NONE),
     SyncAllUsedLuns(1044, QuotaDependency.NONE),
     SyncStorageDomainsLuns(1045, QuotaDependency.NONE),
+    SyncStorageConnectionsForDomain(1054, ActionGroup.EDIT_STORAGE_DOMAIN_CONFIGURATION, QuotaDependency.NONE),
 
     // Event Notification
     AddEventSubscription(1100, false, QuotaDependency.NONE),
@@ -624,6 +625,7 @@ public enum ActionType {
     ClearVolumeBitmaps(3309, ActionGroup.BACKUP_DISK, false, QuotaDependency.NONE),
     DeleteAllVmCheckpoints(3310, ActionGroup.BACKUP_DISK, false, QuotaDependency.NONE),
     HybridBackup(3311, ActionGroup.BACKUP_DISK, QuotaDependency.NONE),
+    ReconcileVmCheckpoints(3312, QuotaDependency.NONE),
 
     // Host Devices
     RefreshHostDevices(4000, ActionGroup.MANIPULATE_HOST, false, QuotaDependency.NONE),

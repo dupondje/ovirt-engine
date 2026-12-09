@@ -5,10 +5,10 @@
 -- [vds_statistics] Table
 --
 CREATE OR REPLACE FUNCTION InsertVdsStatistics (
-    v_cpu_idle DECIMAL(18, 0),
-    v_cpu_load DECIMAL(18, 0),
-    v_cpu_sys DECIMAL(18, 0),
-    v_cpu_user DECIMAL(18, 0),
+    v_cpu_idle DECIMAL(18,0),
+    v_cpu_load DECIMAL(18,0),
+    v_cpu_sys DECIMAL(18,0),
+    v_cpu_user DECIMAL(18,0),
     v_usage_cpu_percent INT,
     v_usage_mem_percent INT,
     v_usage_network_percent INT,
@@ -92,10 +92,10 @@ END;$FUNCTION$
 LANGUAGE plpgsql;
 
 CREATE OR REPLACE FUNCTION UpdateVdsStatistics (
-    v_cpu_idle DECIMAL(18, 0),
-    v_cpu_load DECIMAL(18, 0),
-    v_cpu_sys DECIMAL(18, 0),
-    v_cpu_user DECIMAL(18, 0),
+    v_cpu_idle DECIMAL(18,0),
+    v_cpu_load DECIMAL(18,0),
+    v_cpu_sys DECIMAL(18,0),
+    v_cpu_user DECIMAL(18,0),
     v_usage_cpu_percent INT,
     v_usage_mem_percent INT,
     v_usage_network_percent INT,
@@ -203,7 +203,7 @@ CREATE OR REPLACE FUNCTION InsertVdsDynamic (
     v_cpu_cores INT,
     v_cpu_threads INT,
     v_cpu_model VARCHAR(255),
-    v_cpu_speed_mh DECIMAL(18, 0),
+    v_cpu_speed_mh DECIMAL(18,0),
     v_if_total_speed VARCHAR(40),
     v_kvm_enabled BOOLEAN,
     v_mem_commited INT,
@@ -218,7 +218,7 @@ CREATE OR REPLACE FUNCTION InsertVdsDynamic (
     v_outgoing_migrations INT,
     v_reserved_mem INT,
     v_guest_overhead INT,
-    v_rpm_version VARCHAR(255),
+    v_rpm_version VARCHAR(256),
     v_software_version VARCHAR(40),
     v_version_name VARCHAR(40),
     v_build_name VARCHAR(40),
@@ -232,12 +232,12 @@ CREATE OR REPLACE FUNCTION InsertVdsDynamic (
     v_supported_engines VARCHAR(40),
     v_host_os VARCHAR(4000),
     v_kvm_version VARCHAR(4000),
-    v_libvirt_version VARCHAR(4000),
+    v_libvirt_version VARCHAR(256),
     v_spice_version VARCHAR(4000),
     v_gluster_version VARCHAR(4000),
     v_librbd1_version VARCHAR(4000),
     v_glusterfs_cli_version VARCHAR(4000),
-    v_openvswitch_version VARCHAR(40000),
+    v_openvswitch_version VARCHAR(4000),
     v_kernel_version VARCHAR(4000),
     v_iscsi_initiator_name VARCHAR(4000),
     v_transparent_hugepages_state INT,
@@ -277,7 +277,9 @@ CREATE OR REPLACE FUNCTION InsertVdsDynamic (
     v_cd_change_pdiv BOOLEAN,
     v_ovn_configured BOOLEAN,
     v_cpu_topology JSONB,
-    v_vdsm_cpus_affinity VARCHAR(256)
+    v_vdsm_cpus_affinity VARCHAR(256),
+    v_qemu_image_info_bitmaps BOOLEAN,
+    v_redefine_checkpoint_validate BOOLEAN
     )
 RETURNS VOID AS $FUNCTION$
 BEGIN
@@ -360,7 +362,9 @@ BEGIN
             cd_change_pdiv,
             ovn_configured,
             cpu_topology,
-            vdsm_cpus_affinity
+            vdsm_cpus_affinity,
+            qemu_image_info_bitmaps,
+            redefine_checkpoint_validate
             )
         VALUES (
             v_cpu_cores,
@@ -440,7 +444,9 @@ BEGIN
             v_cd_change_pdiv,
             v_ovn_configured,
             v_cpu_topology,
-            v_vdsm_cpus_affinity
+            v_vdsm_cpus_affinity,
+            v_qemu_image_info_bitmaps,
+            v_redefine_checkpoint_validate
             );
     END;
 
@@ -468,7 +474,7 @@ CREATE OR REPLACE FUNCTION UpdateVdsDynamic (
     v_cpu_cores INT,
     v_cpu_threads INT,
     v_cpu_model VARCHAR(255),
-    v_cpu_speed_mh DECIMAL(18, 0),
+    v_cpu_speed_mh DECIMAL(18,0),
     v_if_total_speed VARCHAR(40),
     v_kvm_enabled BOOLEAN,
     v_mem_commited INT,
@@ -483,7 +489,7 @@ CREATE OR REPLACE FUNCTION UpdateVdsDynamic (
     v_outgoing_migrations INT,
     v_reserved_mem INT,
     v_guest_overhead INT,
-    v_rpm_version VARCHAR(255),
+    v_rpm_version VARCHAR(256),
     v_software_version VARCHAR(40),
     v_version_name VARCHAR(40),
     v_build_name VARCHAR(40),
@@ -497,12 +503,12 @@ CREATE OR REPLACE FUNCTION UpdateVdsDynamic (
     v_supported_engines VARCHAR(40),
     v_host_os VARCHAR(4000),
     v_kvm_version VARCHAR(4000),
-    v_libvirt_version VARCHAR(4000),
+    v_libvirt_version VARCHAR(256),
     v_spice_version VARCHAR(4000),
     v_gluster_version VARCHAR(4000),
     v_librbd1_version VARCHAR(4000),
     v_glusterfs_cli_version VARCHAR(4000),
-    v_openvswitch_version VARCHAR(40000),
+    v_openvswitch_version VARCHAR(4000),
     v_kernel_version VARCHAR(4000),
     v_nmstate_version VARCHAR(4000),
     v_iscsi_initiator_name VARCHAR(4000),
@@ -545,7 +551,9 @@ CREATE OR REPLACE FUNCTION UpdateVdsDynamic (
     v_cd_change_pdiv BOOLEAN,
     v_ovn_configured BOOLEAN,
     v_cpu_topology JSONB,
-    v_vdsm_cpus_affinity VARCHAR(256)
+    v_vdsm_cpus_affinity VARCHAR(256),
+    v_qemu_image_info_bitmaps BOOLEAN,
+    v_redefine_checkpoint_validate BOOLEAN
     )
 RETURNS VOID
     --The [vds_dynamic] table doesn't have a timestamp column. Optimistic concurrency logic cannot be generated
@@ -633,7 +641,9 @@ BEGIN
             cd_change_pdiv = v_cd_change_pdiv,
             ovn_configured = v_ovn_configured,
             cpu_topology = v_cpu_topology,
-            vdsm_cpus_affinity = v_vdsm_cpus_affinity
+            vdsm_cpus_affinity = v_vdsm_cpus_affinity,
+            qemu_image_info_bitmaps = v_qemu_image_info_bitmaps,
+            redefine_checkpoint_validate = v_redefine_checkpoint_validate
         WHERE vds_id = v_vds_id;
     END;
 
@@ -699,8 +709,8 @@ CREATE OR REPLACE FUNCTION InsertVdsStatic (
     v_pm_enabled BOOLEAN,
     v_pm_proxy_preferences VARCHAR(255),
     v_pm_detect_kdump BOOLEAN,
-    v_vds_spm_priority INT,
-    v_sshKeyFingerprint VARCHAR(128),
+    v_vds_spm_priority SMALLINT,
+    v_sshKeyFingerprint VARCHAR(1024),
     v_ssh_public_key VARCHAR(8192),
     v_console_address VARCHAR(255),
     v_ssh_port INT,
@@ -845,8 +855,8 @@ CREATE OR REPLACE FUNCTION UpdateVdsStatic (
     v_pm_proxy_preferences VARCHAR(255),
     v_pm_detect_kdump BOOLEAN,
     v_otp_validity BIGINT,
-    v_vds_spm_priority INT,
-    v_sshKeyFingerprint VARCHAR(128),
+    v_vds_spm_priority SMALLINT,
+    v_sshKeyFingerprint VARCHAR(1024),
     v_ssh_public_key VARCHAR(8192),
     v_console_address VARCHAR(255),
     v_ssh_port INT,
@@ -1590,9 +1600,9 @@ END;$FUNCTION$
 LANGUAGE plpgsql;
 
 CREATE OR REPLACE FUNCTION CheckIfExistsHostThatMissesNetworkInCluster(
-    v_cluster_id   UUID,
-    v_network_name VARCHAR(50),
-    v_host_status  INT
+    v_cluster_id UUID,
+    v_network_name VARCHAR(256),
+    v_host_status INT
     )
 RETURNS BOOLEAN STABLE AS $FUNCTION$
 BEGIN
